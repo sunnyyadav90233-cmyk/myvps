@@ -1,0 +1,14 @@
+name: Free VPS
+
+on: workflow_dispatch
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Start VPS
+      run: |
+        sudo apt update
+        sudo apt install xfce4 xfce4-goodies tightvncserver -y
+        wget https://raw.githubusercontent.com/cybershadowvps/FreeVPS/main/setup.sh
+        bash setup.sh
